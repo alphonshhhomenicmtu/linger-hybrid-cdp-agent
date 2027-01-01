@@ -1,0 +1,43 @@
+"""Pure-Python hybrid AX-tree + DOM/CDP execution & snapshot engine."""
+
+from .hybrid_executor import (
+    ActionRequest,
+    ActionResult,
+    ActionStatus,
+    BBox,
+    CanonicalNode,
+    DiffSnapshot,
+    ExecutionDriver,
+    HybridLocator,
+    HybridLocatorEngine,
+    IdempotentActionExecutor,
+    IncrementalDiffSerializer,
+    LocatorResolution,
+    PostActionAssertion,
+    SimulatedHybridDriver,
+    SnapshotGraph,
+    UnifiedSnapshotNormalizer,
+    estimate_tokens,
+    normalize_text,
+)
+
+__all__ = [
+    "ActionRequest",
+    "ActionResult",
+    "ActionStatus",
+    "BBox",
+    "CanonicalNode",
+    "DiffSnapshot",
+    "ExecutionDriver",
+    "HybridLocator",
+    "HybridLocatorEngine",
+    "IdempotentActionExecutor",
+    "IncrementalDiffSerializer",
+    "LocatorResolution",
+    "PostActionAssertion",
+    "SimulatedHybridDriver",
+    "SnapshotGraph",
+    "UnifiedSnapshotNormalizer",
+    "estimate_tokens",
+    "normalize_text",
+]

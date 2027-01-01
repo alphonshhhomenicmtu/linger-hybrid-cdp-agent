@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiht2027-linger-hybrid"
+version = "0.2.0"
+description = "Linger Pro pure-Python hybrid AX-tree + DOM/CDP execution engine with Merkle incremental diffing, 4-tier self-healing grounding, loopback HTTP+WebSocket CDP bridge, and fail-closed HITL safety gates (ModelScope AIHT2027 Track 5.2)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

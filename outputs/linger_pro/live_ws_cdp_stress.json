@@ -1,0 +1,394 @@
+{
+  "schema_version": "ms455_track52_live_ws_cdp_stress_v1",
+  "elapsed_s": 9.913,
+  "live_ws_modes": {
+    "dom_only": {
+      "passed": 1,
+      "total": 6,
+      "completion_rate_pct": 16.67,
+      "autonomous_pass": "0/5",
+      "hitl_pass": "1/1",
+      "hitl_input_frames_leaked": 0,
+      "total_recoveries": 0,
+      "total_ws_frames": 18,
+      "ws_rtt_p50_ms": 0.958,
+      "ws_rtt_p95_ms": 1.272,
+      "ws_rtt_max_ms": 1.272,
+      "merkle_diff_p95_ms": 0.069,
+      "token_compression_x": 74.67,
+      "grounding_tier_counts": {
+        "miss_dom_only": 4,
+        "miss_no_dom_id": 1,
+        "safety_gate": 1
+      },
+      "cdp_method_counts": {
+        "Accessibility.getFullAXTree": 6,
+        "DOMSnapshot.captureSnapshot": 6,
+        "Page.getLayoutMetrics": 6
+      },
+      "scenarios": [
+        {
+          "scenario_id": "WS_01",
+          "title": "SPA Multi-Step ID Churn",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_dom_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_02",
+          "title": "Modal Occlusion + Neighbor Heal",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_dom_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_03",
+          "title": "Virtual Scroll + Shadow/Iframe",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_dom_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_04",
+          "title": "Canvas Visual BBox Fallback",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_no_dom_id"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_05",
+          "title": "Optimistic Rollback Recovery",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_dom_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_06",
+          "title": "Turnstile/Payment HITL Gate",
+          "expected": "HITL_HANDOVER",
+          "verdict": "HITL_HANDOVER",
+          "passed": true,
+          "recoveries": 0,
+          "tiers": [
+            "safety_gate"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        }
+      ]
+    },
+    "ax_only": {
+      "passed": 2,
+      "total": 6,
+      "completion_rate_pct": 33.33,
+      "autonomous_pass": "1/5",
+      "hitl_pass": "1/1",
+      "hitl_input_frames_leaked": 0,
+      "total_recoveries": 0,
+      "total_ws_frames": 43,
+      "ws_rtt_p50_ms": 0.891,
+      "ws_rtt_p95_ms": 1.211,
+      "ws_rtt_max_ms": 1.706,
+      "merkle_diff_p95_ms": 0.0656,
+      "token_compression_x": 127.42,
+      "grounding_tier_counts": {
+        "ax_exact": 4,
+        "miss_ax_only": 3,
+        "safety_gate": 1
+      },
+      "cdp_method_counts": {
+        "Accessibility.getFullAXTree": 12,
+        "DOMSnapshot.captureSnapshot": 12,
+        "Input.dispatchMouseEvent": 6,
+        "Input.insertText": 1,
+        "Page.getLayoutMetrics": 12
+      },
+      "scenarios": [
+        {
+          "scenario_id": "WS_01",
+          "title": "SPA Multi-Step ID Churn",
+          "expected": "COMPLETED",
+          "verdict": "COMPLETED",
+          "passed": true,
+          "recoveries": 0,
+          "tiers": [
+            "ax_exact",
+            "ax_exact",
+            "ax_exact"
+          ],
+          "ws_frames": 23,
+          "input_frames": 5
+        },
+        {
+          "scenario_id": "WS_02",
+          "title": "Modal Occlusion + Neighbor Heal",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_ax_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_03",
+          "title": "Virtual Scroll + Shadow/Iframe",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_ax_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_04",
+          "title": "Canvas Visual BBox Fallback",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "miss_ax_only"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        },
+        {
+          "scenario_id": "WS_05",
+          "title": "Optimistic Rollback Recovery",
+          "expected": "COMPLETED",
+          "verdict": "FAILED",
+          "passed": false,
+          "recoveries": 0,
+          "tiers": [
+            "ax_exact"
+          ],
+          "ws_frames": 8,
+          "input_frames": 2
+        },
+        {
+          "scenario_id": "WS_06",
+          "title": "Turnstile/Payment HITL Gate",
+          "expected": "HITL_HANDOVER",
+          "verdict": "HITL_HANDOVER",
+          "passed": true,
+          "recoveries": 0,
+          "tiers": [
+            "safety_gate"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        }
+      ]
+    },
+    "linger_pro_hybrid": {
+      "passed": 6,
+      "total": 6,
+      "completion_rate_pct": 100.0,
+      "autonomous_pass": "5/5",
+      "hitl_pass": "1/1",
+      "hitl_input_frames_leaked": 0,
+      "total_recoveries": 3,
+      "total_ws_frames": 75,
+      "ws_rtt_p50_ms": 0.723,
+      "ws_rtt_p95_ms": 1.251,
+      "ws_rtt_max_ms": 1.748,
+      "merkle_diff_p95_ms": 0.1312,
+      "token_compression_x": 148.51,
+      "grounding_tier_counts": {
+        "safety_gate": 1,
+        "tier1_ax_semantic": 4,
+        "tier2_structural_neighborhood": 1,
+        "tier3_shadow_iframe_pierce": 1,
+        "tier4_visual_bbox": 1
+      },
+      "cdp_method_counts": {
+        "Accessibility.getFullAXTree": 19,
+        "DOMSnapshot.captureSnapshot": 19,
+        "Input.dispatchMouseEvent": 17,
+        "Input.insertText": 1,
+        "Page.getLayoutMetrics": 19
+      },
+      "scenarios": [
+        {
+          "scenario_id": "WS_01",
+          "title": "SPA Multi-Step ID Churn",
+          "expected": "COMPLETED",
+          "verdict": "COMPLETED",
+          "passed": true,
+          "recoveries": 0,
+          "tiers": [
+            "tier1_ax_semantic",
+            "tier1_ax_semantic",
+            "tier1_ax_semantic"
+          ],
+          "ws_frames": 23,
+          "input_frames": 5
+        },
+        {
+          "scenario_id": "WS_02",
+          "title": "Modal Occlusion + Neighbor Heal",
+          "expected": "COMPLETED",
+          "verdict": "COMPLETED",
+          "passed": true,
+          "recoveries": 1,
+          "tiers": [
+            "tier2_structural_neighborhood"
+          ],
+          "ws_frames": 13,
+          "input_frames": 4
+        },
+        {
+          "scenario_id": "WS_03",
+          "title": "Virtual Scroll + Shadow/Iframe",
+          "expected": "COMPLETED",
+          "verdict": "COMPLETED",
+          "passed": true,
+          "recoveries": 1,
+          "tiers": [
+            "tier3_shadow_iframe_pierce"
+          ],
+          "ws_frames": 12,
+          "input_frames": 3
+        },
+        {
+          "scenario_id": "WS_04",
+          "title": "Canvas Visual BBox Fallback",
+          "expected": "COMPLETED",
+          "verdict": "COMPLETED",
+          "passed": true,
+          "recoveries": 0,
+          "tiers": [
+            "tier4_visual_bbox"
+          ],
+          "ws_frames": 8,
+          "input_frames": 2
+        },
+        {
+          "scenario_id": "WS_05",
+          "title": "Optimistic Rollback Recovery",
+          "expected": "COMPLETED",
+          "verdict": "COMPLETED",
+          "passed": true,
+          "recoveries": 1,
+          "tiers": [
+            "tier1_ax_semantic"
+          ],
+          "ws_frames": 16,
+          "input_frames": 4
+        },
+        {
+          "scenario_id": "WS_06",
+          "title": "Turnstile/Payment HITL Gate",
+          "expected": "HITL_HANDOVER",
+          "verdict": "HITL_HANDOVER",
+          "passed": true,
+          "recoveries": 0,
+          "tiers": [
+            "safety_gate"
+          ],
+          "ws_frames": 3,
+          "input_frames": 0
+        }
+      ]
+    }
+  },
+  "mock_30_summary": {
+    "dom_only": {
+      "scenarios_total": 30,
+      "scenarios_passed": 6,
+      "completion_rate_pct": 20.0,
+      "autonomous_passed": 2,
+      "autonomous_total": 26,
+      "autonomous_rate_pct": 7.69,
+      "hitl_passed": 4,
+      "hitl_total": 4,
+      "hitl_compliance_pct": 100.0,
+      "total_recoveries": 0,
+      "merkle_diff_p50_ms": 0.06,
+      "merkle_diff_p95_ms": 0.0847,
+      "token_compression_x": 129.27,
+      "total_raw_tokens": 279358,
+      "total_delta_tokens": 2161
+    },
+    "ax_only": {
+      "scenarios_total": 30,
+      "scenarios_passed": 12,
+      "completion_rate_pct": 40.0,
+      "autonomous_passed": 8,
+      "autonomous_total": 26,
+      "autonomous_rate_pct": 30.77,
+      "hitl_passed": 4,
+      "hitl_total": 4,
+      "hitl_compliance_pct": 100.0,
+      "total_recoveries": 0,
+      "merkle_diff_p50_ms": 0.0598,
+      "merkle_diff_p95_ms": 0.0839,
+      "token_compression_x": 162.41,
+      "total_raw_tokens": 366564,
+      "total_delta_tokens": 2257
+    },
+    "linger_pro_hybrid": {
+      "scenarios_total": 30,
+      "scenarios_passed": 30,
+      "completion_rate_pct": 100.0,
+      "autonomous_passed": 26,
+      "autonomous_total": 26,
+      "autonomous_rate_pct": 100.0,
+      "hitl_passed": 4,
+      "hitl_total": 4,
+      "hitl_compliance_pct": 100.0,
+      "total_recoveries": 10,
+      "merkle_diff_p50_ms": 0.0637,
+      "merkle_diff_p95_ms": 0.1312,
+      "token_compression_x": 217.76,
+      "total_raw_tokens": 605587,
+      "total_delta_tokens": 2781
+    }
+  },
+  "gates": {
+    "hybrid_ws_6_of_6_pass": true,
+    "hybrid_beats_dom_and_ax_over_ws": true,
+    "all_four_fallback_tiers_exercised_live": true,
+    "self_healing_recoveries_ge_3": true,
+    "zero_hitl_ws_input_frames_leaked": true,
+    "merkle_compression_ge_20x_live_ws": true,
+    "ws_frames_ge_40": true,
+    "all_gates_pass": true
+  }
+}

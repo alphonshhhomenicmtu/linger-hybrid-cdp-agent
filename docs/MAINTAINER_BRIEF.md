@@ -1,0 +1,82 @@
+# Track 5.2 (`linger-hybrid` v0.2.0) — Maintainer Brief & Dual-OS Launch Card
+
+- **Target Maintainers**: `Simplex AI / Linger` Core Maintainers (Direction 5 Personal & Browser Agent)
+- **Upstream Alignment**: Hybrid AX-tree + DOM/CDP browser execution engine with Merkle incremental diffing, 4-tier self-healing grounding, RFC 6455 WebSocket CDP bridge, and fail-closed HITL safety gates
+- **Suggested Dual-OS Repo Slug**: `linger-hybrid-cdp-agent`
+- **License**: `Apache-2.0` (verbatim `11,357 B` `LICENSE`)
+- **Certified Release Artifact**: `domestic/modelscope-aiht2027-linger-hybrid/release/aiht2027-track52-linger-hybrid-v0.2.0.tar.gz` (`75,315 B`, `19` files, SHA-256 `e9ee7e38d3b915e9a34afe321221d82cc2f2c994d6b7b680240ed46237f4644b`)
+
+---
+
+## 1. ModelScope Repo Card YAML Frontmatter (Copy-Paste to ModelScope `README.md`)
+
+```yaml
+---
+license: apache-2.0
+language:
+  - en
+  - zh
+tags:
+  - aiht2027
+  - modelscope
+  - simplex-ai
+  - browser-agent
+  - cdp
+  - websocket
+  - merkle-diff
+  - hitl-safety
+frameworks:
+  - Python
+---
+```
+
+## 2. Reciprocal GitHub <-> ModelScope Cross-Link Block
+
+```markdown
+[![Open in ModelScope](https://img.shields.io/badge/Open_in-ModelScope-624AFF)](https://modelscope.cn/models/JoeyLee2026/linger-hybrid-cdp-agent)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-linger--hybrid--cdp--agent-181717?logo=github)](https://github.com/alphonshhhomenicmtu/linger-hybrid-cdp-agent)
+[![CI](https://github.com/alphonshhhomenicmtu/linger-hybrid-cdp-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/alphonshhhomenicmtu/linger-hybrid-cdp-agent/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+> **Dual Open-Source Mirror (AIHT2027 Track 5.2)**:
+> - GitHub: `https://github.com/alphonshhhomenicmtu/linger-hybrid-cdp-agent`
+> - ModelScope: `https://modelscope.cn/models/JoeyLee2026/linger-hybrid-cdp-agent`
+> - Contest Portal: `https://modelscope.cn/active/AIHT2027`
+```
+
+---
+
+## 3. Maintainer Pitch & Verified Technical Summary (EN)
+
+`linger-hybrid` is a zero-dependency pure-Python hybrid AX-tree + DOM/CDP execution engine featuring Merkle-tree incremental DOM diffing, 4-tier self-healing element grounding, a live RFC 6455 WebSocket JSON-RPC CDP transport (`src/linger_pro/cdp_bridge.py`), and fail-closed HITL safety gates for CAPTCHA/payment walls.
+
+- **Live Loopback RFC 6455 WebSocket CDP Multi-Step DOM-Mutation Stress (`benchmarks/run_live_ws_cdp_stress.py`)**:
+  - Drives `SelfHealingAgent` over real loopback TCP RFC 6455 WebSocket JSON-RPC frames across 6 multi-step DOM-mutation scenarios (`SPA ID churn`, `modal occlusion + neighbor heal`, `virtual scroll + Shadow/iframe`, `Canvas visual BBox`, `optimistic rollback retry`, `Turnstile/payment HITL`).
+  - **`linger_pro_hybrid 6/6 (100.0%)`** vs `dom_only 1/6 (16.7%)` and `ax_only 2/6 (33.3%)`.
+  - **Wire-Level Telemetry**: **`75` live RFC 6455 WS frames**, **`p95 WS RTT 1.25 ms`**, **`p95 Merkle diff 0.131 ms`**, **`148.51x`** live WS token compression, **`3` self-healing recoveries**, all 4 fallback tiers + safety gate exercised live, **`0` HITL input frames leaked**.
+- **30-Scenario MockCDP Pro Benchmark**: **`30/30`** task pass with **`217.76x`** Merkle incremental token compression.
+- **Verification**: **`22/22` pytest PASS** + 10-scenario MVP + 30-scenario Pro + Live WS CDP stress CLI & 3-panel SVG (`assets/linger_pro_telemetry_chart.svg`).
+
+---
+
+## 4. 开源维护者评审要点与验证摘要（中文）
+
+`linger-hybrid` 是零外部依赖纯 Python 混合 AX 树 + DOM/CDP 浏览器执行引擎，集成了 Merkle 树增量 DOM 差分、四级自愈定位、真实 RFC 6455 WebSocket JSON-RPC CDP 桥接及验证码/支付场景 Fail-Closed 人工审批护栏：
+
+- **真实回环 RFC 6455 WebSocket CDP 多步 DOM 变异自愈压测**：在 6 大复杂动态页面场景（SPA ID 漂移、弹窗遮挡+邻近元素自愈、虚拟滚动+Shadow/iframe、Canvas 视觉坐标框、乐观回滚重试、Turnstile/支付人工拦截）上，**`linger_pro_hybrid` 达 `6/6 (100.0%)`**，对比 `dom_only 1/6 (16.7%)` 与 `ax_only 2/6 (33.3%)`。
+- **线级遥测指标**：真实收发 **`75` 帧 RFC 6455 WS 报文**，**`p95 WS RTT 1.25 ms`**，**`p95 Merkle 差分 0.131 ms`**，线上 Token 压缩 **`148.51x`**，完成 `3` 次动态自愈，四级回退与安全门全链路触发，**`0` 条 HITL 拦截后输入帧泄露**。
+- **30 场景 MockCDP 基准**：`30/30` 全通，Merkle 压缩 **`217.76x`**。**`22/22` pytest** 全绿。
+
+---
+
+## 5. Upstream Integration Roadmap & Honest Scope Caveats
+
+- **Upstream Seams**: `LiveCDPTransport` speaks standard Chrome DevTools Protocol JSON-RPC over RFC 6455 WebSocket (`DOM`, `Accessibility`, `Input.dispatchMouseEvent`, `mouseWheel`), ready to point directly at a live Chrome `--remote-debugging-port` endpoint.
+- **Honest Caveats**: Automated CI exercises `LiveCDPTransport` against a deterministic loopback RFC 6455 CDP harness server (`0` browser binary required in CI); live Chromium/Chrome end-to-end public-web benchmark runs are a post-screening integration step.
+
+## 6. One-Command Reproducibility
+
+```bash
+tar -xzf aiht2027-track52-linger-hybrid-v0.2.0.tar.gz && cd aiht2027-track52-linger-hybrid-v0.2.0
+bash verify_all.sh
+```
