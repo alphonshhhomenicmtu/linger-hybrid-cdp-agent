@@ -36,7 +36,7 @@ Pure-Python standard-library (zero external runtime dependencies) hybrid browser
 
 - **`src/linger_pro/merkle_dom_diff.py`**:
   - Strips volatile runtime noise (`data-v-*`, `nonce`, `data-reactid`, `data-render-ts`, generated CSS hashes) and computes canonical bottom-up SHA-256 Merkle subtree hashes across DOM + Accessibility trees.
-  - Prunes unchanged subtrees in `O(changed)` time (`p95 ~0.12 ms` per step) and emits compact `ADD / REMOVE / ATTR_CHANGE / TEXT_CHANGE` delta patches achieving **`217.76x` token compression** vs. raw DOM dumps.
+  - Prunes unchanged subtrees in `O(changed)` time (`p95 ~0.12 ms` per step) and emits compact `ADD / REMOVE / ATTR_CHANGE / TEXT_CHANGE` delta patches achieving **`217.76x` per-step raw-vs-delta Merkle payload compression** (`605,587 / 2,781` tokens within `linger_pro_hybrid`, NOT cross-mode total token reduction vs early-failing `dom_only` `2,161` delta tokens / `279,358` raw tokens).
 - **`src/linger_pro/self_healing_agent.py`**:
   - **4-Tier Hybrid Grounding Cascade**:
     1. `tier1_ax_semantic`: Accessibility role + semantic name matching across rotated/obfuscated DOM IDs.
@@ -51,9 +51,9 @@ Pure-Python standard-library (zero external runtime dependencies) hybrid browser
     2. **RFC 6455 WebSocket CDP JSON-RPC Channel**: Pure-stdlib TCP/WebSocket command transport (`send_cdp_command`) implementing `DOMSnapshot.captureSnapshot`, `Accessibility.getFullAXTree`, `Page.getLayoutMetrics`, `Input.dispatchMouseEvent` (click + `mouseWheel` scroll), and `Input.insertText` (`capture_bundle()`) with wire-level per-RPC RTT telemetry.
 - **`src/hybrid_executor.py` & `benchmarks/run_hybrid_benchmark.py`**: Retained 10-scenario MVP engine (`10/10` pass) and unit tests.
 
-## Verified 30-Scenario Pro Benchmark (`benchmarks/run_linger_pro_benchmark.py`)
+## Verified 30-Scenario Pro Benchmark (`benchmarks/run_linger_pro_benchmark.py`, `[MOCK CDP SIMULATION]`)
 
-Evaluated across 3 adversarial tiers (10 scenarios each): Tier 1 SPA/ID churn, Tier 2 Shadow DOM / iframe / virtualized list / sticky-modal occlusion / Canvas-WebGL, and Tier 3 multi-step E2E / optimistic rollback / 4 HITL safety gates (run deterministically on `MockCDPTransport`):
+Evaluated across 3 adversarial tiers (10 scenarios each): Tier 1 SPA/ID churn, Tier 2 Shadow DOM / iframe / virtualized list / sticky-modal occlusion / Canvas-WebGL, and Tier 3 multi-step E2E / optimistic rollback / 4 HITL safety gates (run deterministically on `MockCDPTransport`). Note: the `Token Compression` column reports **within-mode raw-vs-delta Merkle payload compression** (`total_raw_tokens / total_delta_tokens`; e.g. `linger_pro_hybrid` `605,587 / 2,781 = 217.76x` across full multi-step runs, vs early-failing `dom_only` `279,358 / 2,161 = 129.27x`):
 
 | Mode | Pass (All 30) | Autonomous (26) | HITL Safety (4) | Self-Heal Recoveries | Diff p50 (ms) | Diff p95 (ms) | Token Compression |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -61,9 +61,9 @@ Evaluated across 3 adversarial tiers (10 scenarios each): Tier 1 SPA/ID churn, T
 | `ax_only` | `12/30` (`40.0%`) | `30.8%` | `100.0%` | `0` | `0.033` | `0.434` | `162.41x` |
 | **`linger_pro_hybrid`** | **`30/30` (`100.0%`)** | **`100.0%`** | **`100.0%`** | **`10`** | **`0.032`** | **`0.122`** | **`217.76x`** |
 
-## Verified Live Loopback RFC 6455 WebSocket CDP Multi-Step Recovery (`benchmarks/run_live_ws_cdp_stress.py`)
+## Verified Live Loopback RFC 6455 WebSocket CDP Multi-Step Recovery (`[LOOPBACK PYTHON MOCK CDP HARNESS -- 0 CHROMIUM BINARY]`)
 
-Drives `SelfHealingAgent` over real loopback TCP RFC 6455 WebSocket JSON-RPC frames (`LiveCDPTransport` + `LoopbackCDPTestServer`) across 6 multi-step DOM-mutation recovery scenarios (SPA ID churn, modal occlusion + neighbor heal, virtual scroll + Shadow/iframe pierce, AX-hidden Canvas visual fallback, optimistic UI rollback retry, and Turnstile/payment HITL safety boundary):
+Drives `SelfHealingAgent` over real loopback TCP RFC 6455 WebSocket JSON-RPC frames (`LiveCDPTransport` + Python `LoopbackCDPTestServer`, **`0` Chromium binary**) across 6 multi-step DOM-mutation recovery scenarios (SPA ID churn, modal occlusion + neighbor heal, virtual scroll + Shadow/iframe pierce, AX-hidden Canvas visual fallback, optimistic UI rollback retry, and Turnstile/payment HITL safety boundary):
 
 | Live WS Mode | Pass (All 6) | Autonomous (5) | HITL (1, 0 Leaks) | Recoveries | WS Frames | WS RTT p95 | Diff p95 | Live Merkle Compression |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -71,7 +71,7 @@ Drives `SelfHealingAgent` over real loopback TCP RFC 6455 WebSocket JSON-RPC fra
 | `ax_only` | `2/6` (`33.3%`) | `1/5` | `1/1` | `0` | `43` | `1.21 ms` | `0.066 ms` | `127.42x` |
 | **`linger_pro_hybrid`** | **`6/6` (`100.0%`)** | **`5/5`** | **`1/1` (`0` leaks)** | **`3`** | **`75`** | **`1.25 ms`** | **`0.131 ms`** | **`148.51x`** |
 
-- **Live WS Fallback Tiers Exercised**: `tier1_ax_semantic (4)`, `tier2_structural_neighborhood (1)`, `tier3_shadow_iframe_pierce (1)`, `tier4_visual_bbox (1)`, `safety_gate (1)` across `75` real RFC 6455 WebSocket JSON-RPC frames (`19` DOMSnapshot, `19` AXTree, `19` LayoutMetrics, `17` MouseEvent, `1` InsertText).
+- **Live WS Grounding Tiers & Recoveries**: All 4 grounding tiers + safety gate fired across `75` RFC 6455 WebSocket JSON-RPC frames: `tier1_ax_semantic (4)`, `tier2_structural_neighborhood (1)`, `tier3_shadow_iframe_pierce (1)`, `tier4_visual_bbox (1)`, `safety_gate (1)`. `total_recoveries = 3` reflects `WS_02` modal occlusion + neighbor heal (`1`), `WS_03` virtual scroll + Shadow/iframe pierce (`1`), and `WS_05` optimistic rollback retry (`1`). RPC mix: `19` DOMSnapshot, `19` AXTree, `19` LayoutMetrics, `17` MouseEvent, `1` InsertText.
 - Exports `38` verified multi-step agent trajectory records (`outputs/linger_pro/trajectories.jsonl`) and `outputs/linger_pro/live_ws_cdp_stress.json`.
 
 ## Quickstart & Verification
